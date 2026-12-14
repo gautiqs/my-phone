@@ -247,7 +247,7 @@ $("#ndel").onclick = () => { notes = notes.filter(n => n.id !== nid); $("#ntxt")
 rnotes();
 // ---------- CALENDAR ----------
 const NOW = new Date();
-const openApp = {};
+window.openApp = {};
 const Y = NOW.getFullYear(), MA = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const HOL = { "01-01": "New Year’s Day", "02-17": "Chinese New Year", "02-25": "EDSA Revolution", "04-02": "Maundy Thursday", "04-03": "Good Friday", "04-04": "Black Saturday", "04-09": "Araw ng Kagitingan", "05-01": "Labor Day", "06-12": "Independence Day", "08-21": "Ninoy Aquino Day", "08-31": "National Heroes Day", "10-31": "Halloween", "11-01": "All Saints’ Day", "11-02": "All Souls’ Day", "11-30": "Bonifacio Day", "12-08": "Immaculate Conception", "12-24": "Christmas Eve", "12-25": "Christmas Day", "12-30": "Rizal Day", "12-31": "New Year’s Eve" };
 if (Y === 2026) {
@@ -1289,39 +1289,4 @@ openApp.msg = () => { $("#mthr").classList.remove("on"); curT = null; rth(); };
   /* ---------- mouse drag-scroll ---------- */
   function dragScroll(root) {
     let d = null, moved = false;
-    root.addEventListener("pointerdown", e => { const el = e.target.closest(".ig-hs"); if (!el || e.pointerType !== "mouse" || e.button !== 0)
-      return; d = { el, x: e.clientX, s: el.scrollLeft }; moved = false; });
-    addEventListener("pointermove", e => { if (!d)
-      return; const dx = e.clientX - d.x; if (Math.abs(dx) > 4) {
-      moved = true;
-      d.el.classList.add("drag");
-    } if (moved)
-      d.el.scrollLeft = d.s - dx / (phone.getBoundingClientRect().height / 864 || 1); });
-    addEventListener("pointerup", () => { if (d) {
-      d.el.classList.remove("drag");
-      d = null;
-    } });
-    root.addEventListener("click", e => { if (moved) {
-      e.stopPropagation();
-      e.preventDefault();
-      moved = false;
-    } }, true);
-  }
-  const docsApp = document.querySelector('[data-open="docs"]');
-  if (docsApp) {
-  docsApp.onclick = () => {
-    window.open(
-      "https://docs.google.com/document/d/1DK4WM6iU3gSpVSee2s6hgDYh7-9p2NwAw_Wmy-6kfY4/edit?usp=sharing",
-      "_blank"
-    );
-  };
-}
-  dragScroll(ap);
-  ap.addEventListener("scroll", () => { ap.scrollLeft = 0; ap.scrollTop = 0; });
-  /* ---------- open / reset ---------- */
-  openApp.ig = function () { closeStory(false); closeChat(); show("home"); renderHome(); renderDM(); renderProfile(); };
-  renderHome();
-  renderDM();
-  renderProfile();
-})();
-
+    root.addEventListener("pointerdown", e => { c
